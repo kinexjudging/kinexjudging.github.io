@@ -1,11 +1,11 @@
 {
-  "version": "0.19.11",
+  "version": "0.19.12",
   "released": "2026-11-28",
-  "notes": "Judge phone app 0.19.11 (build 27): Setup toggle to turn Broken Barrier off on the judge phones. Off, the phones do not show the button and cannot send it; the office can still put the penalty on from the board. Push it to the kit phones from Licence > Update phones.",
-  "url": "https://github.com/kinexjudging/kinex-judging-releases/releases/tag/v0.19.11",
-  "download": "https://github.com/kinexjudging/kinex-judging-releases/releases/download/v0.19.11/Kinex-Judging-0.19.11-win64.zip",
-  "file": "Kinex-Judging-0.19.11-win64.zip",
-  "size": 111081792,
-  "sha256": "897da6baffd98076082be14fa1bb4dc1f7fbece885420374bede91a3a69c9fe6",
-  "signature": "9W3PFL50BwFuOKvp65OSX6c_kiy77r8iMxYRsTZTV5yCboT0PfZo9ktFD4iO0CD407VCL9yFX6oOQN3LxYMEAA"
+  "notes": "Judge phone app 0.19.12 (build 28): the side rounds vMix feed (/v1/vmix/active/siderounds.xml and .json) - who is up or last out, each round, total and place, live from the chute; the announcer's round pills lined up on one row. Push it to the kit phones from Licence > Update phones.",
+  "url": "https://github.com/kinexjudging/kinex-judging-releases/releases/tag/v0.19.12",
+  "download": "https://github.com/kinexjudging/kinex-judging-releases/releases/download/v0.19.12/Kinex-Judging-0.19.12-win64.zip",
+  "file": "Kinex-Judging-0.19.12-win64.zip",
+  "size": 111082559,
+  "sha256": "f4579c6f96b67d530242f2186f6ccdb14e0205466185a604e7721200b59a68b1",
+  "signature": "1K_tHOZDmLBOslNXktDxm0DNVy_HMEwNCZE9UHLcHUZRK1niMGu2Q2Vwycl6oOXDh8xhrpjX7lLF-z96nZgiBA"
 }
