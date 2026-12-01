@@ -1,11 +1,11 @@
 {
-  "version": "0.19.12",
-  "released": "2026-11-28",
-  "notes": "Judge phone app 0.19.12 (build 28): the side rounds vMix feed (/v1/vmix/active/siderounds.xml and .json) - who is up or last out, each round, total and place, live from the chute; the announcer's round pills lined up on one row. Push it to the kit phones from Licence > Update phones.",
-  "url": "https://github.com/kinexjudging/kinex-judging-releases/releases/tag/v0.19.12",
-  "download": "https://github.com/kinexjudging/kinex-judging-releases/releases/download/v0.19.12/Kinex-Judging-0.19.12-win64.zip",
-  "file": "Kinex-Judging-0.19.12-win64.zip",
-  "size": 111082559,
-  "sha256": "f4579c6f96b67d530242f2186f6ccdb14e0205466185a604e7721200b59a68b1",
-  "signature": "1K_tHOZDmLBOslNXktDxm0DNVy_HMEwNCZE9UHLcHUZRK1niMGu2Q2Vwycl6oOXDh8xhrpjX7lLF-z96nZgiBA"
+  "version": "0.19.13",
+  "released": "2026-12-01",
+  "notes": "Announcer follows the event; NT/NS in red; office can correct a judge score.",
+  "url": "https://github.com/kinexjudging/kinex-judging-releases/releases/tag/v0.19.13",
+  "download": "https://github.com/kinexjudging/kinex-judging-releases/releases/download/v0.19.13/Kinex-Judging-0.19.13-win64.zip",
+  "file": "Kinex-Judging-0.19.13-win64.zip",
+  "size": 111086253,
+  "sha256": "99be9c1333158ecc965a6d91fe79a229f1b3656d3c612e8b61f1bfa765d74454",
+  "signature": "LBjMLvOGRwwQh10By1mzQf_dBuy2LpYWTVs_SVpDA5xSx_TTVviWDL-03PLTFB2TB_h81lUaviEJYcUbt592Cw"
 }
