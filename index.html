@@ -152,6 +152,9 @@
   .topnav a { color: var(--muted); text-decoration: none; font-size: 14.5px; font-weight: 600; }
   .topnav a:hover { color: var(--text); }
   .topnav a.btn { color: #fff; }
+  .topnav a.btn.ghost { color: var(--text); }
+  .topnav a.btn.ghost:hover { color: var(--brand); }
+  @media (max-width: 640px) { .topnav { gap: 10px; } .topnav a.btn { padding: 8px 12px; } }
   @media (max-width: 640px) { .topnav a:not(.btn) { display: none; } }
 
   /* ── hero ────────────────────────────────────────────────────────────── */
@@ -431,7 +434,7 @@
       <a href="#how">How it works</a>
       <a href="https://play.google.com/store/apps/details?id=com.kinexjudging.judge">Judges&rsquo; app</a>
       <a href="#contact">Get in touch</a>
-      
+      <a class="btn ghost" href="https://admin.kinexjudging.com/sign-in">Admin Login</a>
       <a class="btn primary" href="/download/">Download</a>
     </nav>
   </div>
@@ -828,7 +831,7 @@
 
 <footer>
   <div class="wrap foot">
-    <p>Kinex Judging · <a href="/download/">Download</a> · <a href="https://play.google.com/store/apps/details?id=com.kinexjudging.judge">Judges&rsquo; app</a> · <a href="/getting-started.pdf">Getting Started</a> · <a href="/privacy/">Privacy</a> · <a href="mailto:info@kinexjudging.com">info@kinexjudging.com</a></p>
+    <p>Kinex Judging · <a href="/download/">Download</a> · <a href="https://play.google.com/store/apps/details?id=com.kinexjudging.judge">Judges&rsquo; app</a> · <a href="/getting-started.pdf">Getting Started</a> · <a href="/privacy/">Privacy</a> · <a href="mailto:info@kinexjudging.com">info@kinexjudging.com</a> · <a href="https://admin.kinexjudging.com/sign-in">Admin Login</a></p>
     <p>Rodeo judging, from the arena floor to the front of house.</p>
   </div>
 </footer>
