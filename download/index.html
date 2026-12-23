@@ -61,6 +61,9 @@
   .guide .n { display: inline-flex; width: 28px; height: 28px; align-items: center; justify-content: center; border-radius: 50%; background: var(--copper); color: #fff; font-weight: 800; font-size: 14px; }
   .guide h3 { margin: 10px 0 4px; font-size: 16px; }
   .guide p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  details.manual { margin-top: 16px; border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px 14px; background: var(--raised); }
+  details.manual summary { cursor: pointer; color: var(--muted); font-weight: 600; }
+  details.manual[open] summary { margin-bottom: 12px; color: var(--text); }
   @media (max-width: 680px) {
     .guide { grid-template-columns: 1fr; }
     .actions-secondary { grid-template-columns: 1fr; }
@@ -95,22 +98,26 @@
   <div id="ready" class="hidden">
     <div class="note ok" id="who"></div>
     <div class="guide" aria-label="How to install">
-      <div class="step"><span class="n">1</span><h3>Download</h3><p>The setup file, and your licence file. Both go to Downloads.</p></div>
+      <div class="step"><span class="n">1</span><h3>Click Download</h3><p>One click saves your licence file and starts Setup.</p></div>
       <div class="step"><span class="n">2</span><h3>Run Setup</h3><p>Open Kinex-Judging-Setup.exe. Windows will not ask for an administrator password.</p></div>
-      <div class="step"><span class="n">3</span><h3>Sign in</h3><p>Choose the office email and password. The key is already filled in.</p></div>
+      <div class="step"><span class="n">3</span><h3>Set your password &amp; open</h3><p>Your outfit is already filled in. Choose a password and open Kinex Judging.</p></div>
     </div>
     <div class="actions">
       <a class="btn primary big" id="get" href="https://downloads.kinexjudging.com/Kinex-Judging-Setup.exe">Download Kinex Judging</a>
+    </div>
+    <p class="note wait hidden" id="multi" style="margin-top:12px">If your browser asks, allow both files — the licence file first, then Setup.</p>
+    <details class="manual">
+      <summary>Manual options / Trouble downloading?</summary>
       <div class="actions-secondary">
         <button class="btn ghost" id="license" type="button">Download licence file</button>
         <button class="btn ghost" id="copy" type="button">Copy key</button>
         <a class="btn ghost" id="activate" href="#">Activate this computer</a>
         <button class="btn ghost" id="different" type="button">Use a different key</button>
       </div>
-    </div>
-    <p class="muted" id="copied" style="font-size:14px;margin:10px 0 0" hidden>Copied.</p>
-    <p class="muted" style="font-size:14.5px;margin:12px 0 0">Setup finds <code>kinex-license.kjl</code> in Downloads and loads the key. If the first screen is empty, click Activate this computer, or double-click the licence file, or paste the key. <a id="fallback" href="https://downloads.kinexjudging.com/Kinex-Judging-0.19.16-Setup.exe">Download not starting? Try again.</a></p>
-    <p class="muted" style="font-size:14.5px;margin:8px 0 0">Judge phones come with the kit. Keep the key — the Licence page inside the program shows when it runs out and installs updates when you are on the internet.</p>
+      <p class="muted" id="copied" style="font-size:14px;margin:10px 0 0" hidden>Copied.</p>
+      <p class="muted" style="font-size:14.5px;margin:12px 0 0">Setup finds <code>kinex-license.kjl</code> in Downloads and loads the key. If the first screen is empty, click Activate this computer, or double-click the licence file, or paste the key. <a id="fallback" href="https://downloads.kinexjudging.com/Kinex-Judging-0.19.18-Setup.exe">Download not starting? Try again.</a></p>
+    </details>
+    <p class="muted" style="font-size:14.5px;margin:12px 0 0">Judge phones come with the kit. Keep the key — the Licence page inside the program shows when it runs out and installs updates when you are on the internet.</p>
   </div>
 
   <h2>Getting started</h2>
@@ -135,7 +142,7 @@
   <h2>Need a key?</h2>
   <p>Keys are made out to an outfit for a term. For a trial key, or to renew, write to <a href="mailto:info@kinexjudging.com">info@kinexjudging.com</a> with the name of your company and when your next rodeo is.</p>
 
-  <p class="fine">Version <span id="ver">0.19.16</span>. Windows 10 or 11. The installer is Kinex-Judging-Setup.exe. The key is checked here in your browser and sent nowhere. <a href="/privacy/">Privacy</a></p>
+  <p class="fine">Version <span id="ver">0.19.18</span>. Windows 10 or 11. The installer is Kinex-Judging-Setup.exe. The key is checked here in your browser and sent nowhere. <a href="/privacy/">Privacy</a></p>
 </main>
 
 <script>
@@ -200,8 +207,9 @@
         const ok = await crypto.subtle.verify({ name: "Ed25519" }, pub, b64url(parts[1]), new TextEncoder().encode(parts[0]));
         if (!ok) return say("bad", "That key is not one of ours, or it was not pasted whole. Check it against your email, or ask for it again.");
         const claims = JSON.parse(new TextDecoder().decode(b64url(parts[0])));
-        // "2027-10-05" is a calendar day, read as a local one so it does not show as the day before.
-        const expires = claims.expiresAt ? ((p) => new Date(p[0], p[1] - 1, p[2], 23, 59, 59))(String(claims.expiresAt).split("-").map(Number)) : null;
+        // "2027-10-05" and "2027-10-05T23:59:59.000Z" are both calendar days here,
+        // read as a local one so a UTC timestamp does not show as the day before.
+        const expires = claims.expiresAt ? ((p) => new Date(p[0], p[1] - 1, p[2], 23, 59, 59))(String(claims.expiresAt).slice(0, 10).split("-").map(Number)) : null;
         if (expires && Date.now() > expires.getTime() + GRACE_DAYS * 86400000) {
           return say("bad", "This key for " + claims.licensee + " ran out on " + expires.toLocaleDateString() + ". Email info@kinexjudging.com to renew it.");
         }
@@ -230,7 +238,7 @@
       }
     });
 
-    $("license").addEventListener("click", () => {
+    function saveLicenseFile() {
       const blob = new Blob(["KINEX-LICENSE-1\n" + current + "\n"], { type: "application/octet-stream" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
@@ -240,6 +248,14 @@
       a.click();
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    $("license").addEventListener("click", () => saveLicenseFile());
+
+    $("get").addEventListener("click", () => {
+      saveLicenseFile();
+      const note = $("multi");
+      note.classList.remove("hidden");
     });
 
     $("different").addEventListener("click", () => {

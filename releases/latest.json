@@ -1,11 +1,11 @@
 {
-  "version": "0.19.13",
-  "released": "2026-12-01",
-  "notes": "Announcer follows the event; NT/NS in red; office can correct a judge score.",
-  "url": "https://github.com/kinexjudging/kinex-judging-releases/releases/tag/v0.19.13",
-  "download": "https://github.com/kinexjudging/kinex-judging-releases/releases/download/v0.19.13/Kinex-Judging-0.19.13-win64.zip",
-  "file": "Kinex-Judging-0.19.13-win64.zip",
-  "size": 111086253,
-  "sha256": "99be9c1333158ecc965a6d91fe79a229f1b3656d3c612e8b61f1bfa765d74454",
-  "signature": "LBjMLvOGRwwQh10By1mzQf_dBuy2LpYWTVs_SVpDA5xSx_TTVviWDL-03PLTFB2TB_h81lUaviEJYcUbt592Cw"
+  "version": "0.19.18",
+  "released": "2026-12-23",
+  "notes": "",
+  "url": "https://github.com/kinexjudging/kinex-judging-releases/releases/tag/v0.19.18",
+  "download": "https://github.com/kinexjudging/kinex-judging-releases/releases/download/v0.19.18/Kinex-Judging-0.19.18-win64.zip",
+  "file": "Kinex-Judging-0.19.18-win64.zip",
+  "size": 65261776,
+  "sha256": "fe03e0203fd909847911eeaefe74bc52c6a6aecdb54ef3adf09c7676e417d82f",
+  "signature": "E_LFTSMU8qrFBEB1jHFaEU9DJSY2ViN0rOvEm-PwlV151yErjXNho9qCWexkCKNNsXQZfFef6kw8aINXJ7bJBw"
 }
