@@ -1,11 +1,11 @@
 {
-  "version": "0.19.27",
+  "version": "0.19.28",
   "released": "2027-01-01",
   "notes": "",
-  "url": "https://github.com/kinexjudging/kinex-judging-releases/releases/tag/v0.19.27",
-  "download": "https://github.com/kinexjudging/kinex-judging-releases/releases/download/v0.19.27/Kinex-Judging-0.19.27-win64.zip",
-  "file": "Kinex-Judging-0.19.27-win64.zip",
-  "size": 65487286,
-  "sha256": "75420c848a5983f313dc1ff6fcb5331c3281e46d94b479c9dc9522a8ba8814a2",
-  "signature": "b_pAtgUUfRBIO1AbF8AEoM0BnxMcfcTQc5DW9mWHOwSwPWkaCJv9PXt1H0dUvP5IfcRcYE5BWtcLj-XDwSGIBA"
+  "url": "https://github.com/kinexjudging/kinex-judging-releases/releases/tag/v0.19.28",
+  "download": "https://github.com/kinexjudging/kinex-judging-releases/releases/download/v0.19.28/Kinex-Judging-0.19.28-win64.zip",
+  "file": "Kinex-Judging-0.19.28-win64.zip",
+  "size": 65490798,
+  "sha256": "830b4bbc3fdadf46380086255f9463c052ab9c7b7d94de3db1b645b51a214915",
+  "signature": "ZldLDJbKdERk9eXJXYh3MgaGDNDsGJZdZv9TwFlwqcfVtw1rNrzatmLIMmu1yEzhaxLYfcgMzSwm7Itkb-KqBA"
 }
